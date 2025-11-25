@@ -1,0 +1,5 @@
+{
+  "name": "AI PaperQuest",
+  "description": "An intelligent research assistant for summarizing academic papers and checking content originality using Google Gemini's advanced reasoning and grounding capabilities.",
+  "requestFramePermissions": []
+}
