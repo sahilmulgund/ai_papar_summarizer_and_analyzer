@@ -62,10 +62,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-100 text-primary-700 text-xs font-bold uppercase tracking-wide mb-8 animate-fade-in-up">
-            <Zap className="w-3 h-3" />
-            <span>New: Gemini 2.5 Flash Engine Integration</span>
-          </div>
+               {/* Removed Gemini badge */}
           
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-slate-900 tracking-tight mb-8 leading-[1.1] animate-fade-in-up delay-100">
             Research Intelligence <br className="hidden md:block" />
