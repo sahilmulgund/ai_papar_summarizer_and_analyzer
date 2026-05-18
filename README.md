@@ -1,121 +1,156 @@
-# PaperQuest
+<div align="center">
 
-A comprehensive web application for document analysis, writing assistance, and academic integrity checking.
+# 📄 PaperQuest — AI Academic Paper Analyzer
+
+**AI-powered document analysis: detect AI content, check plagiarism, summarize papers, and chat with your documents**
+
+[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Google Gemini](https://img.shields.io/badge/Gemini%20API-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev)
+[![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+
+</div>
+
+---
+
+## What This Does
+
+PaperQuest is a full-featured web application that uses Google's Gemini API to analyze academic and professional documents. Upload or paste any document and get instant AI-powered analysis across 7 different tools — all in one dashboard.
+
+---
 
 ## Features
 
-- **AI Detection**: Detect AI-generated content in documents
-- **Plagiarism Detection**: Check for plagiarism and content originality
-- **Grammar Check**: Analyze and improve grammar in your writing
-- **Summarizer**: Generate concise summaries of lengthy documents
-- **Study Tools**: Interactive study features for better learning
-- **Chat Interface**: Real-time chat for document analysis and assistance
-- **Compare**: Compare multiple documents side by side
-- **Unified Analysis**: Comprehensive analysis combining multiple tools
+| Tool | What it does |
+|---|---|
+| 🤖 **AI Detector** | Identifies AI-generated content patterns in your document |
+| 🔍 **Plagiarism Checker** | Analyzes originality and flags potential content overlap |
+| ✏️ **Grammar Analyzer** | Surfaces errors and suggests rewrites |
+| 📝 **Summarizer** | Generates concise summaries of lengthy papers |
+| 📚 **Study Tools** | Interactive study aids for better retention |
+| 💬 **Chat Interface** | Real-time Q&A — ask anything about your document |
+| 🔄 **Compare** | Side-by-side comparison of two documents |
+| 🧠 **Unified Analysis** | All tools combined into one comprehensive report |
 
-## Tech Stack
+---
 
-- **Frontend**: React with TypeScript
-- **Build Tool**: Vite
-- **UI Components**: Custom React components
-- **Authentication**: Firebase Authentication (authService)
-- **AI Services**: Google Gemini API (geminiService)
-- **Storage**: Cloud-based storage (storageService)
+## Architecture
 
-## Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/paperQuest.git
-cd paperQuest
+```
+┌────────────────────────────────────────────────┐
+│                   React Frontend                │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────┐ │
+│  │Dashboard │  │ Sidebar  │  │  Navbar      │ │
+│  └────┬─────┘  └──────────┘  └──────────────┘ │
+│       │                                         │
+│  ┌────▼──────────────────────────────────────┐ │
+│  │            Analysis Tabs                   │ │
+│  │  AI · Plagiarism · Grammar · Summarizer   │ │
+│  │  Study · Chat · Compare · Unified         │ │
+│  └────┬──────────────────────────────────────┘ │
+└───────┼────────────────────────────────────────┘
+        │
+┌───────▼────────────────────────────────────────┐
+│                   Services                      │
+│  ┌─────────────────┐  ┌──────────────────────┐ │
+│  │  geminiService  │  │    authService        │ │
+│  │  (Gemini API)   │  │  (Firebase Auth)      │ │
+│  └─────────────────┘  └──────────────────────┘ │
+│  ┌─────────────────┐                            │
+│  │  storageService │                            │
+│  │  (Cloud storage)│                            │
+│  └─────────────────┘                            │
+└────────────────────────────────────────────────┘
 ```
 
-2. Install dependencies:
+---
+
+## Quickstart
+
+### Prerequisites
+- Node.js v14+
+- Google Gemini API key ([get one here](https://ai.google.dev))
+- Firebase project ([set up here](https://firebase.google.com))
+
+### Setup
+
 ```bash
+# 1. Clone
+git clone https://github.com/sahilmulgund/ai_papar_summarizer_and_analyzer.git
+cd ai_papar_summarizer_and_analyzer
+
+# 2. Install
 npm install
-```
 
-3. Set up environment variables:
-Create a `.env.local` file in the root directory with the following:
-```
-VITE_GEMINI_API_KEY=your_gemini_api_key
-```
+# 3. Configure environment
+# Create .env.local in the root directory:
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
 
-## Development
-
-Start the development server:
-```bash
+# 4. Start development server
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`
+App runs at `http://localhost:5173`
 
-## Build
+### Build for Production
 
-Build for production:
 ```bash
 npm run build
 ```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 18 + TypeScript |
+| Build tool | Vite |
+| AI Inference | Google Gemini API |
+| Auth | Firebase Authentication |
+| Storage | Firebase Cloud Storage |
+| Styling | Custom CSS + Component library |
+
+---
 
 ## Project Structure
 
 ```
 components/
-├── AIDetectorTab.tsx
-├── AuthModal.tsx
-├── ChatTab.tsx
-├── CompareTab.tsx
-├── Dashboard.tsx
-├── DemoModal.tsx
-├── GrammarTab.tsx
+├── AIDetectorTab.tsx        # AI content detection
+├── PlagiarismTab.tsx        # Plagiarism analysis
+├── GrammarTab.tsx           # Grammar checker
+├── SummarizerTab.tsx        # Document summarizer
+├── StudyTab.tsx             # Study tools
+├── ChatTab.tsx              # Real-time document chat
+├── CompareTab.tsx           # Side-by-side comparison
+├── UnifiedAnalysisTab.tsx   # Combined analysis
+├── Dashboard.tsx            # Main layout
 ├── LandingPage.tsx
 ├── Navbar.tsx
-├── PlagiarismTab.tsx
 ├── Sidebar.tsx
-├── Spinner.tsx
-├── StudyTab.tsx
-├── SummarizerTab.tsx
-└── UnifiedAnalysisTab.tsx
+└── AuthModal.tsx
 
 services/
-├── authService.ts
-├── geminiService.ts
-└── storageService.ts
+├── geminiService.ts         # All Gemini API calls
+├── authService.ts           # Firebase Auth
+└── storageService.ts        # Document storage
 ```
-
-## Usage
-
-1. **Sign Up/Login**: Create an account using the authentication modal
-2. **Dashboard**: Access various analysis tools from the dashboard
-3. **Select Tool**: Choose from AI Detection, Plagiarism Check, Grammar Analysis, or other features
-4. **Upload/Input**: Paste or upload your document
-5. **Analyze**: Click analyze to get results
-6. **Review Results**: View detailed analysis and recommendations
-
-## API Services
-
-### Gemini Service
-Provides AI-powered text analysis and generation capabilities through Google Gemini API.
-
-### Authentication Service
-Handles user authentication and session management.
-
-### Storage Service
-Manages document storage and retrieval.
-
-## Prerequisites
-
-- Node.js (v14 or higher)
-- npm or yarn
-
-## License
-
-This project is licensed under the MIT License.
-
-## Support
-
-For issues and questions, please create an issue in the repository.
 
 ---
 
-**Note**: This project is designed for academic and professional writing assistance. Always ensure compliance with plagiarism policies and academic integrity guidelines when using these tools.
+## Use Cases
+
+- **Students** — check their essays for AI-content before submission
+- **Researchers** — summarize long papers quickly, compare literature
+- **Academic institutions** — detect AI-generated assignments
+- **Writers** — grammar and originality checking in one place
+
+---
+
+<div align="center">
+
+Built by [Saheel Mulgund](https://github.com/sahilmulgund) · [LinkedIn](https://www.linkedin.com/in/saheelmulgund)
+
+</div>
