@@ -71,7 +71,7 @@ const App: React.FC = () => {
   const getSubtitle = () => {
      switch(mode) {
       case AppMode.UNIFIED_ANALYSIS: return 'Perform a full spectrum analysis: Summary, Plagiarism, Grammar, and AI Detection.';
-      case AppMode.SUMMARIZER: return 'Generate comprehensive summaries from academic texts.hi';
+      case AppMode.SUMMARIZER: return 'Generate comprehensive summaries from academic texts.';
       case AppMode.PLAGIARISM_CHECKER: return 'Check documents for potential plagiarism and citations.';
       case AppMode.CHAT: return 'Ask questions and get answers directly from your research papers.';
       case AppMode.GRAMMAR: return 'Enhance your writing with AI-powered grammar and style corrections.';

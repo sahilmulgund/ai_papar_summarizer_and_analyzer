@@ -80,19 +80,30 @@
     </script>
     <style>
       body {
-        background-color: #213a54;
+        background-color: #f8fafc;
         scroll-behavior: smooth;
       }
       /* Print styles for PDF generation */
       .pdf-content {
-        background-color: rgb(196, 37, 37);
-        font-family: 'Times New Roman', Times, serif; /* Academic look for PDF */
+        background-color: #ffffff;
+        font-family: 'Times New Roman', Times, serif;
       }
+      /* Frosted glass navbar — white/translucent when scrolled */
       .glass-nav {
-        background: rgba(150, 37, 37, 0.7);
+        background: rgba(255, 255, 255, 0.85);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
       }
+      /* Animation delay utilities */
+      .delay-100  { animation-delay: 0.1s; }
+      .delay-200  { animation-delay: 0.2s; }
+      .delay-300  { animation-delay: 0.3s; }
+      .delay-500  { animation-delay: 0.5s; }
+      .animation-delay-2000 { animation-delay: 2s; }
+      .animation-delay-4000 { animation-delay: 4s; }
+      /* 3-D tilt perspective for hero mockup */
+      .perspective-1000 { perspective: 1000px; }
+      .rotate-x-2       { transform: rotateX(2deg); }
     </style>
   <script type="importmap">
 {
@@ -107,7 +118,7 @@
     "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
   }
 }
-</script>
+  </script>
 </head>
   <body>
     <div id="root"></div>
